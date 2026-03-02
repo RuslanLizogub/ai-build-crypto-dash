@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crypto Watchlist MVP - Full Flow</title>
+    <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap');
+
+      :root {
+        --bg-0: #050a12;
+        --bg-1: #0d1627;
+        --bg-2: #122038;
+        --line: rgba(145, 203, 246, 0.22);
+        --text: #e9f8ff;
+        --muted: #9db6cd;
+        --accent: #16e6ff;
+        --accent-2: #4ca3ff;
+        --radius: 16px;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: 'Space Grotesk', sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(1200px 700px at 15% -10%, rgba(22, 230, 255, 0.14), transparent 52%),
+          radial-gradient(1000px 700px at 100% 0%, rgba(76, 163, 255, 0.15), transparent 50%),
+          linear-gradient(180deg, var(--bg-2), var(--bg-1) 50%, var(--bg-0));
+      }
+
+      .canvas {
+        width: min(1420px, calc(100vw - 72px));
+        margin: 28px auto 44px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .topbar {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 14px 18px;
+        background: rgba(12, 25, 41, 0.74);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .topbar h1 {
+        margin: 0;
+        font-family: 'Manrope', sans-serif;
+        font-size: 24px;
+      }
+
+      .topbar p {
+        margin: 2px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .legend {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 8px 12px;
+        color: #c7e6fb;
+        font-size: 12px;
+        background: rgba(10, 22, 37, 0.74);
+      }
+
+      .flow-step {
+        border: 1px dashed rgba(145, 203, 246, 0.3);
+        border-radius: 12px;
+        padding: 8px 12px;
+        color: #b5d6ee;
+        font-size: 12px;
+        width: fit-content;
+        background: rgba(10, 20, 34, 0.62);
+      }
+
+      .screen {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        overflow: hidden;
+        background: rgba(12, 25, 41, 0.76);
+        box-shadow: 0 22px 46px rgba(3, 12, 24, 0.52);
+      }
+
+      .screen-header {
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(10, 21, 35, 0.82);
+      }
+
+      .screen-header strong {
+        font-size: 13px;
+        letter-spacing: 0.5px;
+      }
+
+      .screen-header span {
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .screen-body {
+        min-height: 640px;
+        padding: 24px;
+        background:
+          radial-gradient(740px 380px at 10% -20%, rgba(22, 230, 255, 0.13), transparent 50%),
+          linear-gradient(180deg, rgba(18, 33, 53, 0.86), rgba(8, 16, 28, 0.92));
+      }
+
+      .login-grid, .reg-grid {
+        height: 100%;
+        display: grid;
+        gap: 14px;
+        grid-template-columns: 7fr 5fr;
+      }
+
+      .left-card, .right-card {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: rgba(12, 26, 44, 0.72);
+      }
+
+      .left-card { padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
+      .left-card h2 { margin: 0; font-family: 'Manrope', sans-serif; font-size: 34px; max-width: 12ch; line-height: 1.08; }
+      .left-card p { margin: 10px 0 0; color: var(--muted); max-width: 42ch; }
+
+      .tag-row { display: flex; gap: 8px; flex-wrap: wrap; }
+      .tag {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 7px 10px;
+        background: rgba(10, 21, 35, 0.68);
+        color: #c8e8ff;
+        font-size: 12px;
+      }
+
+      .right-card { padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+      .right-card h3 { margin: 0; font-family: 'Manrope', sans-serif; font-size: 28px; }
+      .hint { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+
+      .field { display: grid; gap: 6px; }
+      .field label { font-size: 12px; color: #c5deef; }
+      .input {
+        border: 1px solid rgba(145, 203, 246, 0.26);
+        border-radius: 12px;
+        padding: 11px;
+        background: rgba(9, 19, 32, 0.86);
+        color: var(--text);
+        font-size: 13px;
+      }
+
+      .btn {
+        border: 0;
+        border-radius: 12px;
+        padding: 11px 12px;
+        font-family: inherit;
+        font-weight: 700;
+      }
+
+      .btn-primary {
+        background: linear-gradient(140deg, var(--accent), var(--accent-2));
+        color: #021522;
+      }
+
+      .btn-secondary {
+        color: #d4ebff;
+        border: 1px solid var(--line);
+        background: rgba(11, 22, 38, 0.76);
+      }
+
+      .main-grid {
+        height: 100%;
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .hero { grid-column: span 7; min-height: 190px; }
+      .kpi { grid-column: span 5; min-height: 190px; }
+      .watch { grid-column: span 8; min-height: 360px; }
+      .side { grid-column: span 4; min-height: 360px; }
+
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: rgba(12, 25, 41, 0.74);
+        padding: 16px;
+      }
+
+      .panel h3 { margin: 0; font-family: 'Manrope', sans-serif; }
+      .panel p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+
+      .list { margin-top: 10px; display: grid; gap: 8px; }
+      .row {
+        border: 1px solid rgba(145, 203, 246, 0.2);
+        border-radius: 10px;
+        padding: 9px 10px;
+        background: rgba(8, 18, 31, 0.72);
+        display: grid;
+        grid-template-columns: 1.6fr 1fr 0.8fr;
+        gap: 8px;
+        font-size: 12px;
+      }
+
+      .up { color: #34ffc0; }
+      .down { color: #ff6e98; }
+
+      .arrow {
+        width: 2px;
+        height: 18px;
+        background: linear-gradient(180deg, rgba(22,230,255,0.88), rgba(22,230,255,0.06));
+        margin-left: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas" id="Crypto-Watchlist-Full-Flow">
+      <section class="topbar">
+        <div>
+          <h1>Crypto Watchlist MVP · Full Screen Flow</h1>
+          <p>Ordered storyboard for approval: Login → Register → Main Dashboard</p>
+        </div>
+        <div class="legend">Theme: Deep Space · Accent: Neon Cyan · Radius: 16px · Bento + Glass</div>
+      </section>
+
+      <div class="flow-step">Step 01 · Login</div>
+      <section class="screen" id="01-Desktop-Login">
+        <div class="screen-header"><strong>01 · Desktop Login</strong><span>Auth entry for returning users</span></div>
+        <div class="screen-body">
+          <div class="login-grid">
+            <article class="left-card">
+              <div>
+                <h2>Sign in and focus on the pairs that matter.</h2>
+                <p>Private dashboard, watchlist control, and streamlined session flow.</p>
+              </div>
+              <div class="tag-row">
+                <span class="tag">Access token only</span>
+                <span class="tag">Max 50 symbols</span>
+                <span class="tag">User scoped data</span>
+              </div>
+            </article>
+            <article class="right-card">
+              <h3>Welcome back</h3>
+              <p class="hint">Use your email and password to continue.</p>
+              <div class="field"><label>Email</label><div class="input">trader@deepwatch.io</div></div>
+              <div class="field"><label>Password</label><div class="input">************</div></div>
+              <button class="btn btn-primary">Sign In</button>
+              <button class="btn btn-secondary">Create Account</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="arrow"></div>
+      <div class="flow-step">Step 02 · Register</div>
+      <section class="screen" id="02-Desktop-Register">
+        <div class="screen-header"><strong>02 · Desktop Register</strong><span>New user onboarding with auto-login</span></div>
+        <div class="screen-body">
+          <div class="reg-grid">
+            <article class="left-card">
+              <div>
+                <h2>Create account and open your private watchlist.</h2>
+                <p>Successful registration returns an access token and moves user to dashboard.</p>
+              </div>
+              <div class="panel" style="padding: 12px;">
+                <h3 style="font-size:16px;">MVP policy snapshot</h3>
+                <p>Duplicate symbol blocked · 50 symbols max · no refresh token.</p>
+              </div>
+            </article>
+            <article class="right-card">
+              <h3>Create account</h3>
+              <p class="hint">Minimum password length: 8 characters.</p>
+              <div class="field"><label>Email</label><div class="input">new.user@deepwatch.io</div></div>
+              <div class="field"><label>Password</label><div class="input">************</div></div>
+              <button class="btn btn-primary">Create Account</button>
+              <button class="btn btn-secondary">Back to Sign In</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="arrow"></div>
+      <div class="flow-step">Step 03 · Main Dashboard</div>
+      <section class="screen" id="03-Desktop-Main">
+        <div class="screen-header"><strong>03 · Desktop Main</strong><span>Private watchlist workspace</span></div>
+        <div class="screen-body">
+          <div class="main-grid">
+            <article class="panel hero">
+              <h3>Track the pairs that match your strategy</h3>
+              <p>You are watching 7 of 50 available slots. Add high-conviction pairs only.</p>
+              <div style="margin-top:10px; display:flex; gap:8px;">
+                <button class="btn btn-primary">+ Add Pair</button>
+                <button class="btn btn-secondary">Watchlist Settings</button>
+              </div>
+            </article>
+            <article class="panel kpi">
+              <h3>Watchlist Capacity</h3>
+              <p style="font-size:30px; color:#e9f8ff; font-family:'Manrope',sans-serif; margin-top:4px;">7 / 50</p>
+              <p>43 slots remaining</p>
+            </article>
+            <article class="panel watch">
+              <h3>My Watchlist</h3>
+              <div class="list">
+                <div class="row"><span>BTC/USDT</span><span>$72,412</span><span class="up">+1.9%</span></div>
+                <div class="row"><span>ETH/USDT</span><span>$3,842</span><span class="up">+3.1%</span></div>
+                <div class="row"><span>SOL/USDT</span><span>$184.22</span><span class="down">-0.8%</span></div>
+                <div class="row"><span>XRP/USDT</span><span>$0.88</span><span class="up">+5.2%</span></div>
+                <div class="row"><span>ADA/USDT</span><span>$0.94</span><span class="down">-1.1%</span></div>
+              </div>
+            </article>
+            <article class="panel side">
+              <h3>Recent Actions</h3>
+              <div class="list">
+                <div class="row" style="grid-template-columns:1fr;"><span>Added ETH/USDT · 22:05</span></div>
+                <div class="row" style="grid-template-columns:1fr;"><span>Removed AVAX/USDT · 20:44</span></div>
+                <div class="row" style="grid-template-columns:1fr;"><span>Rejected duplicate BTC/USDT · 17:52</span></div>
+                <div class="row" style="grid-template-columns:1fr;"><span>Security event login · 15:09</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

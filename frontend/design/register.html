@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crypto Watchlist - Register</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap');
+
+      :root {
+        --bg0: #070b12;
+        --bg1: #0f1727;
+        --line: rgba(151, 201, 241, 0.22);
+        --text: #e7f7ff;
+        --muted: #9fb4c8;
+        --accent: #1ce9ff;
+        --accent2: #4a9cff;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: 'Space Grotesk', sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(850px 580px at 8% -8%, rgba(28, 233, 255, 0.18), transparent 52%),
+          radial-gradient(920px 640px at 96% 0%, rgba(74, 156, 255, 0.18), transparent 52%),
+          linear-gradient(180deg, #122033, var(--bg1) 46%, var(--bg0));
+      }
+
+      .frame {
+        width: min(1220px, calc(100vw - 88px));
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        display: grid;
+        grid-template-columns: 6fr 6fr;
+        overflow: hidden;
+        background: rgba(13, 27, 44, 0.72);
+        backdrop-filter: blur(16px) saturate(120%);
+      }
+
+      .left {
+        padding: 34px;
+        border-right: 1px solid var(--line);
+        background: linear-gradient(145deg, rgba(22, 43, 71, 0.74), rgba(11, 22, 38, 0.84));
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .left h1 {
+        margin: 0;
+        font-family: 'Manrope', sans-serif;
+        font-size: 36px;
+        line-height: 1.08;
+        max-width: 11ch;
+      }
+
+      .left p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 36ch;
+      }
+
+      .card {
+        margin-top: auto;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 16px;
+        background: rgba(9, 22, 38, 0.7);
+      }
+
+      .card h3 { margin: 0 0 8px; font-size: 16px; }
+      .card ul { margin: 0; padding-left: 18px; color: #bfd9ec; font-size: 13px; display: grid; gap: 6px; }
+
+      .right {
+        padding: 34px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        justify-content: center;
+      }
+
+      .right h2 {
+        margin: 0;
+        font-family: 'Manrope', sans-serif;
+        font-size: 28px;
+      }
+
+      .right p { margin: 0 0 8px; color: var(--muted); }
+
+      .group { display: grid; gap: 8px; }
+      label { font-size: 13px; color: #c6ddef; }
+      input {
+        border: 1px solid rgba(143, 194, 236, 0.28);
+        border-radius: 12px;
+        padding: 12px;
+        font-size: 14px;
+        color: var(--text);
+        background: rgba(10, 22, 38, 0.82);
+        font-family: inherit;
+      }
+
+      .hint { font-size: 12px; color: #9db6cb; }
+
+      .btn {
+        border: 0;
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-family: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .primary {
+        color: #02131d;
+        background: linear-gradient(145deg, #27edff, #4da3ff);
+        box-shadow: 0 14px 26px rgba(35, 205, 255, 0.3);
+      }
+
+      .secondary {
+        margin-top: 8px;
+        color: #d1ebff;
+        background: rgba(12, 24, 40, 0.76);
+        border: 1px solid var(--line);
+      }
+
+      @media (max-width: 1020px) {
+        .frame { grid-template-columns: 1fr; }
+        .left { border-right: 0; border-bottom: 1px solid var(--line); }
+      }
+    </style>
+      <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+  </head>
+  <body>
+    <div class="frame" id="Desktop-Register">
+      <section class="left" id="Hero">
+        <h1>Create account and start your private watchlist.</h1>
+        <p>Registration auto-logs you in and takes you straight to your dashboard.</p>
+        <div class="card" id="Policy-Card">
+          <h3>MVP policy snapshot</h3>
+          <ul>
+            <li>Only access token is issued (no refresh flow).</li>
+            <li>Watchlist limit: 50 symbols per account.</li>
+            <li>Duplicate symbol attempts are blocked.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="right" id="Register-Form">
+        <h2>Create your account</h2>
+        <p>Use a valid email and password with at least 8 characters.</p>
+
+        <div class="group">
+          <label>Email</label>
+          <input type="email" value="new.user@deepwatch.io" />
+        </div>
+
+        <div class="group">
+          <label>Password</label>
+          <input type="password" value="***********" />
+          <span class="hint">Minimum 8 characters.</span>
+        </div>
+
+        <button class="btn primary">Create Account</button>
+        <button class="btn secondary">Back to Sign In</button>
+      </section>
+    </div>
+  </body>
+</html>

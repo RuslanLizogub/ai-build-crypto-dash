@@ -23,3 +23,19 @@
 ## ADR-006: Watchlist Cap
 - Decision: Limit watchlist size to 50 symbols per user.
 - Rationale: Keeps UX focused and bounds initial backend load for MVP.
+
+## ADR-007: MVP Dashboard Visual Direction
+- Decision: Use a Deep Space dark UI with Neon Cyan accents, 16px corner radius, Bento Grid layout, and targeted Glassmorphism 2.0 treatment.
+- Rationale: Matches current product brief for a modern crypto-focused interface while remaining consistent with componentized implementation.
+
+## ADR-008: Pre-Implementation Design Scope
+- Decision: Complete and review design artifacts first for `Login`, `Register`, and `Desktop Main` screens in Figma before starting development.
+- Rationale: Reduces build rework by validating IA, visual language, and core flows upfront.
+
+## ADR-009: Root README as Project Index
+- Decision: Keep root `README.md` as the concise top-level index that must stay aligned with contracts, architecture, design references, and MVP rules.
+- Rationale: Reduces onboarding time and prevents documentation drift between implementation planning artifacts.
+
+## ADR-010: Unified Figma Flow Delivery Format
+- Decision: Deliver one unified Figma file containing 3 ordered screens in a single flow canvas (`01 Login`, `02 Register`, `03 Main`) instead of relying on multi-page append.
+- Rationale: `existingFile` append access is unreliable in current MCP seat context; single-capture unified canvas keeps review flow unblocked and sequential.
