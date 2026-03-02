@@ -14,3 +14,7 @@
 - Robust relational consistency for user-bound data.
 - Strong indexing/constraint support for watchlist ownership and uniqueness.
 - Production-proven transactional reliability.
+
+## Runtime Notes
+- Local browser integration requires CORS allowance for `http://localhost:3000` on backend.
+- Current containerized Next.js runtime is configured with webpack mode for stability in this environment.

@@ -1,7 +1,7 @@
 # Progress Tracking
 
 ## Current Milestone
-Project bootstrap and architecture scaffolding.
+Full-stack MVP integrated with green backend/frontend tests and Docker Compose smoke-check.
 
 ## Completed
 - Required directory skeleton created.
@@ -10,6 +10,17 @@ Project bootstrap and architecture scaffolding.
 - Database schema contract created.
 - OpenAPI contract synchronized with requirements, including registration endpoint.
 - Docker Compose baseline added for backend + PostgreSQL 18.
+- Docker Compose expanded to full local stack:
+  - `frontend` (Next.js) on `localhost:3000`
+  - `backend` (FastAPI) on `localhost:8000`
+  - `db` (PostgreSQL) on `localhost:5432`
+- Root `README.md` extended with Docker Compose runbook:
+  - startup/shutdown commands
+  - localhost service links
+  - logs and cleanup commands
+- Architecture document updated with explicit local container topology.
+- Infrastructure test added:
+  - `tests/infrastructure/compose-topology.test.sh` for compose topology validation
 - Test scaffolding expanded with:
   - backend unit and integration placeholder folders
   - frontend component and e2e placeholder folders
@@ -37,11 +48,57 @@ Project bootstrap and architecture scaffolding.
   - local updates require manual implementation step after design edits
 - Unified flow artifact added:
   - `frontend/design/flow.html`
-  - one Figma file with ordered screens (`01 Login` → `02 Register` → `03 Main`)
+  - one Figma file with ordered screens (`01 Login` -> `02 Register` -> `03 Main`)
+- Revalidated all core implementation inputs before coding:
+  - requirements
+  - architecture
+  - API contract
+  - DB schema
+  - test folder hierarchy
+- Prepared phased implementation plan and test map (pending approval).
+- Backend implementation delivered (test-first):
+  - Added `backend/app/main.py` with all auth/watchlist endpoints.
+  - Added DB/session layer, models, schemas, and security helpers.
+  - Enforced business constraints and status codes:
+    - duplicate symbol -> `409`
+    - watchlist limit reached -> `422`
+    - unauthorized private routes -> `401`
+- Added backend dependency manifests:
+  - `backend/requirements.txt`
+  - `backend/requirements-dev.txt`
+- Added backend tests:
+  - `tests/backend/unit/test_security.py`
+  - `tests/backend/unit/test_schemas.py`
+  - `tests/backend/integration/test_auth_watchlist_api.py`
+  - `tests/backend/integration/conftest.py`
+- Added Postman API docs/import artifact:
+  - `contracts/postman_collection.json`
+- Updated backend runtime docs:
+  - `README.md` backend/db run and test commands
+  - Swagger link and Postman import link
+- Updated compose backend service for real backend runtime dependencies and JWT env defaults.
+- Backend test result: `19 passed`.
+- Frontend implementation delivered:
+  - `login`, `register`, `dashboard`, and root redirect pages
+  - API client/auth helpers for tokenized requests
+  - Deep Space themed UI baseline with reusable styles
+- Frontend tests delivered:
+  - component suite (`3 files`)
+  - e2e suite (`1 file`)
+  - total frontend result: `10 passed`
+- Added integration test for CORS preflight and enabled backend CORS middleware.
+- Docker Compose runtime fixes and validation:
+  - added `FRONTEND_ORIGIN` env for backend
+  - fixed PostgreSQL 18 persistent mount path (`/var/lib/postgresql`)
+  - stack starts with `frontend`, `backend`, `db` healthy
+  - in-network smoke checks pass (`frontend_root=200`, `backend_docs=200`, `backend_openapi=200`)
+- README updated to full-stack runbook:
+  - one-command startup
+  - localhost links
+  - Postman import references
+  - test command matrix
 
 ## Next (Pending)
-- Review and approve unified Figma flow.
-- Preview instructions for Figma and local browser were provided to the user.
-- After approval: implement backend modules (auth/watchlist).
-- After approval: implement frontend modules (login/dashboard/watchlist UI).
-- After approval: add automated tests for backend and frontend.
+- Add CI workflow that runs backend, frontend, and infrastructure checks on each pull request.
+- Add container image optimization (avoid reinstalling dependencies on each container start).
+- Keep contracts/schema/architecture/memory_bank synchronized for next feature increment.

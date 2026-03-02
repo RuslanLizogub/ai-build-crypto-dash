@@ -1,0 +1,2 @@
+"""Crypto Watchlist backend package."""
+

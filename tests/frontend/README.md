@@ -1,7 +1,10 @@
 # Frontend Test Scaffold
 
-## Planned suites
+## Suites
 - `component/`: UI component behavior tests.
 - `e2e/`: end-to-end user journey tests.
 
-Current state: placeholders only.
+## Run
+```bash
+npm run test:frontend
+```

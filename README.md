@@ -1,80 +1,72 @@
 # Crypto Watchlist MVP
 
-Documentation-first repository for a personalized crypto watchlist MVP.
+Full-stack MVP for a personalized crypto watchlist.
 
-## Product Scope (MVP)
-- Email/password authentication (`register`, `login`).
-- Auto-login on successful registration (returns access token immediately).
-- Private dashboard for authenticated users.
-- User-scoped watchlist operations:
-  - add symbol
-  - list current user symbols
-  - delete symbol by id
+## Scope
+- Email/password registration and login.
+- Auto-login on successful registration.
+- Private dashboard with user-scoped watchlist CRUD:
+  - `GET /watchlist`
+  - `POST /watchlist`
+  - `DELETE /watchlist/{id}`
+- Access-token-only auth model (no refresh token in MVP).
+- Watchlist limit: `50` symbols per user.
 
-## Core Rules and Constraints
-- Auth model: access token only (no refresh token flow in MVP).
-- Watchlist isolation: every operation is scoped to current authenticated user.
-- Watchlist limit: maximum `50` symbols per user.
-- Symbol format: `BASE/QUOTE` with uppercase alphanumeric sides (`2-10` chars each).
-- Duplicate protection: symbol uniqueness is enforced per user.
+## Source Of Truth
+- Architecture: [`architecture.md`](architecture.md)
+- API contract: [`contracts/swagger.json`](contracts/swagger.json)
+- DB contract: [`contracts/db_schema.sql`](contracts/db_schema.sql)
+- Product requirements: [`memory_bank/requirements/product_requirements.md`](memory_bank/requirements/product_requirements.md)
+- Technical specs: [`memory_bank/requirements/technical_specs.md`](memory_bank/requirements/technical_specs.md)
 
-## API Contract (Source of Truth)
-Defined in [`contracts/swagger.json`](contracts/swagger.json):
-- `POST /auth/register`
-  - `201` success + token response
-  - `409` email already exists
-- `POST /auth/login`
-  - `200` success + token response
-  - `401` invalid credentials
-- `GET /watchlist`
-  - `200` current user watchlist
-  - `401` unauthorized
-- `POST /watchlist`
-  - `201` created
-  - `409` duplicate symbol
-  - `422` user watchlist limit reached
-- `DELETE /watchlist/{id}`
-  - `204` deleted
-  - `404` not found
+## Repository Layout
+- `frontend/` - Next.js 16 app (App Router + Tailwind)
+- `backend/` - FastAPI app
+- `contracts/` - OpenAPI, SQL schema, Postman collection
+- `tests/` - backend, frontend, and infrastructure checks
+- `memory_bank/` - working documentation and decisions
+- `docker-compose.yml` - full-stack local topology (`frontend`, `backend`, `db`)
 
-## Data Model (Source of Truth)
-Defined in [`contracts/db_schema.sql`](contracts/db_schema.sql):
-- `users`
-  - unique `email` (`CITEXT`)
-  - `password_hash`
-- `watchlists`
-  - `user_id` foreign key to `users.id` with `ON DELETE CASCADE`
-  - unique `(user_id, symbol)`
-  - DB-level regex check for symbol format
+## Quick Start (Full Stack)
+Prerequisite:
+- Docker daemon must be running.
 
-## Architecture
-High-level architecture and flows are documented in [`architecture.md`](architecture.md):
-- system context
-- registration auto-login sequence
-- watchlist read/create request flows
-- ownership and business rule notes
+Start all services:
+```bash
+docker compose up --build
+```
 
-## Design Context
-Design intent and UI constraints are captured in:
-- [`memory_bank/requirements/design_requirements.md`](memory_bank/requirements/design_requirements.md)
-- [`frontend/design/index.html`](frontend/design/index.html)
-- [`frontend/design/login.html`](frontend/design/login.html)
-- [`frontend/design/register.html`](frontend/design/register.html)
+Open in browser:
+- Main app: [http://localhost:3000](http://localhost:3000)
+- Swagger UI: [http://localhost:8000/docs](http://localhost:8000/docs)
+- OpenAPI JSON: [http://localhost:8000/openapi.json](http://localhost:8000/openapi.json)
 
-Current design direction:
-- Deep Space dark theme
-- Neon Cyan accents
-- Bento layout and selective glassmorphism
+Postman documentation/import:
+- Collection file: [`contracts/postman_collection.json`](contracts/postman_collection.json)
+- Alternative import URL (OpenAPI): [http://localhost:8000/openapi.json](http://localhost:8000/openapi.json)
 
-## Repository Structure
-- `backend/` - FastAPI service scaffold (`backend/app/`)
-- `frontend/` - Next.js scaffold (`frontend/app/`) and design artifacts (`frontend/design/`)
-- `contracts/` - API and DB contracts (`swagger.json`, `db_schema.sql`)
-- `tests/` - backend/frontend test scaffolding
-- `memory_bank/` - requirements, decisions, active context, progress, error log
-- `architecture.md` - architecture diagrams and flow notes
-- `docker-compose.yml` - local backend + database orchestration baseline
+Stop services:
+```bash
+docker compose down
+```
 
-## Project Status
-- Contracts, architecture, and requirement docs are in place and synchronized.
-- Runtime implementation is scaffold-level and intentionally minimal at this stage.
+Stop and remove volumes:
+```bash
+docker compose down -v
+```
+
+## Test Commands
+Backend:
+```bash
+./.venv/bin/pytest tests/backend -q
+```
+
+Frontend:
+```bash
+npm run test:frontend
+```
+
+Infrastructure topology check:
+```bash
+./tests/infrastructure/compose-topology.test.sh
+```

@@ -1,7 +1,10 @@
-# Backend Test Scaffold
+# Backend Tests
 
-## Planned suites
-- `unit/`: isolated logic and utility tests.
-- `integration/`: API + database interaction tests.
+## Suites
+- `unit/`: isolated tests for security helpers and schema validation.
+- `integration/`: FastAPI API behavior tests for auth/watchlist flows, status-code rules, and CORS preflight behavior.
 
-Current state: placeholders only.
+## Run
+```bash
+./.venv/bin/pytest tests/backend -q
+```

@@ -6,6 +6,12 @@ The system is designed as a decoupled full-stack application:
 - `backend` exposes REST endpoints via FastAPI.
 - `db` stores user accounts and personal watchlists in PostgreSQL 18.
 
+## Local Container Topology
+Local orchestration is defined in `docker-compose.yml`:
+- `frontend` runs on `http://localhost:3000` and calls backend via `NEXT_PUBLIC_API_BASE_URL=http://localhost:8000`.
+- `backend` runs on `http://localhost:8000` and exposes Swagger UI at `/docs`.
+- `db` runs on `localhost:5432` with schema initialization from `contracts/db_schema.sql`.
+
 ## System Context Diagram
 ```mermaid
 flowchart LR
@@ -72,4 +78,5 @@ sequenceDiagram
 - `POST /auth/register` performs automatic login by returning an access token.
 - Data isolation is enforced by `user_id` ownership checks on every watchlist operation.
 - Business rule: each user can store at most 50 symbols.
+- Backend CORS is configured for the local frontend origin (`http://localhost:3000`) via `FRONTEND_ORIGIN`.
 - API-first approach is used through versioned OpenAPI contract in `contracts/swagger.json`.

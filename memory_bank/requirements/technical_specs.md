@@ -5,6 +5,7 @@
 - Backend: FastAPI on Python 3.12+.
 - Database: PostgreSQL 18.
 - API contract and documentation: OpenAPI/Swagger (`contracts/swagger.json`).
+- Local orchestration: Docker Compose with `frontend`, `backend`, and `db` services.
 
 ## System Modules
 - `frontend`: registration/login pages, private dashboard, watchlist UI.
@@ -46,7 +47,14 @@
 - Backend authorization checks enforce ownership before read/delete.
 - Passwords are stored only as secure hashes.
 - Registration rejects duplicate email addresses.
+- Backend must allow CORS from local frontend origin `http://localhost:3000` (configurable via `FRONTEND_ORIGIN`).
 
 ## Business Rules
 - Each user can store at most 50 symbols in watchlist.
 - `POST /watchlist` must reject the 51st symbol attempt.
+
+## Local Runtime Contracts
+- Local website must be accessible at `http://localhost:3000`.
+- Local API must be accessible at `http://localhost:8000`.
+- Swagger UI must be accessible at `http://localhost:8000/docs`.
+- Local PostgreSQL must be accessible at `localhost:5432`.

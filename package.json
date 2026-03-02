@@ -1,0 +1,12 @@
+{
+  "name": "crypto-watchlist-monorepo",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "test:frontend:component": "npm --workspace frontend run test:component",
+    "test:frontend:e2e": "npm --workspace frontend run test:e2e",
+    "test:frontend": "npm --workspace frontend run test"
+  }
+}

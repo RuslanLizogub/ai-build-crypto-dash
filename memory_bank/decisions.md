@@ -39,3 +39,38 @@
 ## ADR-010: Unified Figma Flow Delivery Format
 - Decision: Deliver one unified Figma file containing 3 ordered screens in a single flow canvas (`01 Login`, `02 Register`, `03 Main`) instead of relying on multi-page append.
 - Rationale: `existingFile` append access is unreliable in current MCP seat context; single-capture unified canvas keeps review flow unblocked and sequential.
+
+## ADR-011: Execution Order For Initial Implementation
+- Decision: Execute implementation in user-requested order: frontend -> backend -> database integration, while still keeping test-first for each module.
+- Rationale: Prioritizes visible UI delivery first, then API realization, then full persistence integration and end-to-end stabilization.
+
+## ADR-012: Docker Compose Full-Stack Local Topology
+- Decision: Standardize local orchestration on a 3-service compose topology (`frontend`, `backend`, `db`) with fixed localhost entry points:
+  - website `http://localhost:3000`
+  - backend API `http://localhost:8000`
+  - FastAPI Swagger `http://localhost:8000/docs`
+- Rationale: Allows implementation to continue in parallel while preserving a stable, documented local integration target for final assembly and smoke testing.
+
+## ADR-013: FastAPI Validation Error Mapping for Contract Consistency
+- Decision: Map FastAPI `RequestValidationError` responses to HTTP `400` with a simple `{ "detail": "<message>" }` payload.
+- Rationale: Contract explicitly documents `400` for invalid request payloads on key endpoints (`/auth/register`, `/watchlist` POST), while FastAPI default is `422`.
+
+## ADR-014: JWT Access Token Subject Uses User ID
+- Decision: Encode user identifier in JWT `sub` claim and resolve current user by `id` on protected endpoints.
+- Rationale: Keeps token payload minimal and stable while enforcing user-scoped authorization in backend logic.
+
+## ADR-015: Integration Tests Use Postgres-First With SQLite Fallback
+- Decision: Integration suite attempts PostgreSQL test DB first (`TEST_DATABASE_URL` or local default) and falls back to SQLite when Postgres is unavailable in local environment.
+- Rationale: Preserves developer productivity and CI reliability without blocking endpoint-level integration checks when Docker daemon/Postgres are not running.
+
+## ADR-016: Explicit CORS Boundary Between Frontend and Backend
+- Decision: Enable FastAPI `CORSMiddleware` and allow frontend origin via `FRONTEND_ORIGIN` (default `http://localhost:3000`).
+- Rationale: Frontend and backend run on different origins in local compose topology (`3000` vs `8000`), so CORS must be explicit for browser-based API calls.
+
+## ADR-017: PostgreSQL 18 Data Mount Path In Compose
+- Decision: Mount persistent volume to `/var/lib/postgresql` for `postgres:18` service.
+- Rationale: PostgreSQL 18 image layout expects major-version-aware storage under this root path; legacy `/var/lib/postgresql/data` mount causes startup failure.
+
+## ADR-018: Frontend Container Uses Webpack Dev Mode
+- Decision: Run Next.js dev/build scripts with `--webpack` in this environment.
+- Rationale: Turbopack caused runtime panic (`Failed to write app endpoint /page`) in containerized flow; webpack mode restored stable local development runtime.
